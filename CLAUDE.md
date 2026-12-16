@@ -8,9 +8,9 @@ Docket is a mobile web app (PWA) for people in Tamil Nadu, many of whom find rea
 Judged on: first useful screen under 3s on a cheap Android phone, Tamil + Hindi + English (content too), core task works offline and syncs later, tested with 3 real users on film.
 
 ## Design
-https://claude.ai/artifact/1ocvaJPMJcn6vzvqwsc6zE is the source of truth for how every screen looks. Differences we keep on purpose: system fonts instead of the Google fonts in the design, and body text at least 16px.
+https://claude.ai/artifact/1ocvaJPMJcn6vzvqwsc6zE is where the screens and flow came from. **The look is now a calm productivity style and `styles.css` wins over the canvas:** flat teal header, white cards with hairline borders, one saffron button per screen, list rows with a title and a line saying what they do, a flat bottom tab bar. No thick button edges, ripples, bouncing or looping animation. System fonts, body text at least 16px.
 
-On top of the canvas we use an app-style layer, all in `styles.css` and `app.js`: pill buttons, a floating dock nav, slide-in screen transitions, tap ripples and an animated mascot. New screens get it for free by using the shared classes (`.btn-main`, `.btn-plain`, `.card`, `.top-block`, `.body`, `.sheet`, `mascot()`). Animate only `transform` and `opacity`.
+Build screens from the shared parts: `header()`, `linkRow()`, `statusChip()` in `app.js` and `.card`, `.list` + `.item`, `.steps`, `.choices`, `.info`, `.btn-main` / `.btn-plain` / `.btn-text` in `styles.css`. Get steps and progress from `getJourney(paperId)` so every screen shows the same numbers.
 
 ## Rules for every AI and every member
 1. Plain HTML, CSS, JavaScript ES modules. No React, npm, build step, frameworks, CSS or icon libraries, web fonts.
