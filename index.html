@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page fit a phone screen instead of looking zoomed out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Colours the phone's top bar teal -->
+  <meta name="theme-color" content="#0B6E63">
+  <title>Docket</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!-- app.js puts the current screen inside here -->
+  <main id="app"></main>
+
+  <!-- Bottom nav: always an icon AND a word -->
+  <nav class="bottom-nav">
+    <a href="#/home">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>
+      </svg>
+      <span data-i18n="nav.home">Home</span>
+    </a>
+    <a href="#/papers">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14.5 2.5V7H19"/><path d="M9 14l2 2 4-4"/>
+      </svg>
+      <span data-i18n="nav.papers">Papers</span>
+    </a>
+    <a href="#/copy/no_graduate_cert">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 00-2-2H6a2 2 0 00-2 2v9a2 2 0 002 2h2"/>
+      </svg>
+      <span data-i18n="nav.copy">Copy</span>
+    </a>
+    <a href="#/me">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>
+      </svg>
+      <span data-i18n="nav.me">Me</span>
+    </a>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
