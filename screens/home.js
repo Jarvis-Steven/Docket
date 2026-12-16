@@ -1,56 +1,46 @@
-// Home: the next paper to get, blocks for what you can do, and the topics.
+// Home: same layout as the Copy page. One green block on top, then icon blocks.
 import { tr, store, getRules, getJourney, searchPapers, linkRow, header, esc, icon, ICONS, TOPICS } from "../app.js";
 
-// The big green block: the next paper to get. It holds the one saffron button.
+// The wide green block: the next paper to get, and how far along you are.
 function nextBlock(journey) {
-  const total = journey.steps.length;
-  const percent = total ? Math.round((journey.done / total) * 100) : 0;
-  const title = journey.next ? esc(journey.next.name) : tr("home.allDone", "You have every paper");
-  return `<div class="card green">
-    <div>
-      <span>${journey.next ? tr("home.nextPaper", "Your next paper") : esc(journey.name)}</span>
-      <div class="display">${title}</div>
-    </div>
-    <div>${tr("home.for", "For")}: ${esc(journey.purpose)}</div>
-    <div class="row">
-      <div class="progress" style="background:#fff"><div style="width:${percent}%"></div></div>
-      <span>${journey.done} ${tr("home.of", "of")} ${total} ${tr("home.done", "done")}</span>
-    </div>
-    ${journey.sample ? `<span class="chip-unknown" style="background:#fff">${tr("common.sample", "Sample")}</span>` : ""}
-    <a class="btn-main" href="#/paper/${journey.id}">${tr("home.continue", "Continue")}</a>
-  </div>`;
+  const title = journey.next
+    ? `${tr("home.nextIs", "Next")}: ${esc(journey.next.name)}`
+    : tr("home.allDone", "You have every paper");
+  const progress = `${journey.done} ${tr("home.of", "of")} ${journey.steps.length} ${tr("home.done", "done")}`;
+  const sample = journey.sample ? ` · ${tr("common.sample", "Sample")}` : "";
+  return `<a class="block wide green" href="#/paper/${journey.id}">
+    <span class="item-icon">${icon(ICONS.doc)}</span>
+    <span class="block-text grow"><b>${title}</b><span>${progress}${sample}</span></span>
+    ${icon(ICONS.chevron, 20)}
+  </a>`;
 }
 
-// One block with a big number on top and what it opens underneath.
-function numberBlock(href, number, title, what) {
+// One white block: icon on top, then a name and a short line.
+function block(href, paths, title, what) {
   return `<a class="block" href="${href}">
-    <span class="display">${number}</span>
+    <span class="item-icon">${icon(paths)}</span>
     <span class="block-text"><b>${title}</b><span>${what}</span></span>
   </a>`;
 }
 
-// The three things a person can do in Docket, as blocks.
+// The four things a person can do in Docket.
 function actions(journey) {
   return `<div class="section">
     <h2>${tr("home.canDo", "What you can do")}</h2>
     <div class="blocks">
-      ${numberBlock("#/papers", `${journey.done}/${journey.steps.length}`, tr("home.tick", "My papers"), tr("home.tickWhat", "Tick what you have"))}
-      ${numberBlock(`#/paper/${journey.id}`, journey.steps.length, tr("home.seeSteps", "Steps"), tr("home.seeStepsWhat", "What to get first"))}
-      <a class="block wide green" href="#/copy">
-        <span class="item-icon">${icon(ICONS.copy)}</span>
-        <span class="block-text grow"><b>${tr("home.copy", "Copy my details")}</b><span>${tr("home.copyWhat", "Aadhaar, PAN, name and more")}</span></span>
-        ${icon(ICONS.chevron, 20)}
-      </a>
+      ${block("#/papers", ICONS.list, tr("home.tick", "My papers"), tr("home.tickWhat", "Tick what you have"))}
+      ${block(`#/paper/${journey.id}`, ICONS.path, tr("home.seeSteps", "Steps"), tr("home.seeStepsWhat", "What to get first"))}
+      ${block("#/copy", ICONS.copy, tr("home.copy", "Copy details"), tr("home.copyWhat", "Aadhaar, PAN, name"))}
+      ${block(`#/map/${journey.id}`, ICONS.info, tr("home.map", "How it works"), tr("home.mapWhat", "How the steps connect"))}
     </div>
   </div>`;
 }
 
 // Every topic as a block that says whether Docket has it yet.
 function topics() {
-  const blocks = TOPICS.map((topic) => `<a class="block" href="#/topic/${topic.id}">
-    <span class="item-icon">${icon(topic.icon)}</span>
-    <span class="block-text"><b>${tr(`topic.${topic.id}`, topic.name)}</b><span>${topic.ready ? tr("topic.ready", "Ready") : tr("topic.soon", "Coming soon")}</span></span>
-  </a>`);
+  const blocks = TOPICS.map((topic) => block(`#/topic/${topic.id}`, topic.icon,
+    tr(`topic.${topic.id}`, topic.name),
+    topic.ready ? tr("topic.ready", "Ready") : tr("topic.soon", "Coming soon")));
   return `<div class="section">
     <h2>${tr("home.topics", "Topics")}</h2>
     <div class="blocks">${blocks.join("")}</div>
@@ -81,7 +71,7 @@ export async function render(container) {
   container.innerHTML = `<div class="screen">
     ${header({
       title: `${tr("home.hello", "Hello")}${first ? `, ${esc(first)}` : ""}`,
-      sub: tr("home.what", "Docket tells you which papers to get first, and helps you fill the form"),
+      sub: tr("home.what", "Which paper to get first, and how to fill the form"),
       extra: search,
     })}
     <div class="body">
