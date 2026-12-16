@@ -44,6 +44,18 @@ function orderNote(paper) {
   return `<div class="info">${icon(ICONS.info)}<span>${tr("paper.orderNotChecked", "We have not confirmed this order on an official page yet. Ask at your e-Sevai centre.")}</span></div>`;
 }
 
+// The documents to take along, copied from the official e-Sevai list.
+function carrySection(paper) {
+  if (!paper?.carry) return "";
+  const rows = paper.carry.map((doc) => `<div class="item doc"><i></i><span class="item-text"><b>${esc(pick(doc))}</b></span></div>`);
+  return `<div class="section">
+    <h2>${tr("paper.carry", "What to carry")}</h2>
+    <div class="list">${rows.join("")}</div>
+    <div class="info">${icon(ICONS.info)}<span>${tr("paper.carryNote", "This is the list on the official e-Sevai website. Some items are only for some people. Ask at your e-Sevai centre before you go.")}
+      <a class="src" href="${esc(paper.carrySource)}" target="_blank" rel="noopener">tnesevai.tn.gov.in</a></span></div>
+  </div>`;
+}
+
 // Where this information comes from, or an honest "not checked yet".
 function sourceNote(paper) {
   if (paper?.source) return `<p class="muted" style="overflow-wrap:anywhere">${tr("paper.checked", "Checked on")} ${esc(paper.source.checked)}: <a href="${esc(paper.source.url)}" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:underline">${esc(paper.source.url)}</a></p>`;
@@ -74,6 +86,7 @@ export async function render(container, params) {
         <div class="card"><ol class="steps">${journey.steps.map(stepRow).join("")}</ol></div>
         ${orderNote(journey.paper)}
       </div>
+      ${carrySection(journey.paper)}
       <div class="section">
         <h2>${tr("paper.goodToKnow", "Good to know")}</h2>
         <div class="list">
@@ -91,6 +104,7 @@ export async function render(container, params) {
       </div>
     </div>
   </div>`;
-  const spoken = [journey.name, journey.purpose, ...journey.steps.map((s) => s.name)].join(". ");
+  const spoken = [journey.name, journey.purpose, ...journey.steps.map((s) => s.name),
+    ...(journey.paper?.carry ? [tr("paper.carry", "What to carry"), ...journey.paper.carry.map(pick)] : [])].join(". ");
   container.querySelector("#listen").addEventListener("click", () => speak(spoken));
 }

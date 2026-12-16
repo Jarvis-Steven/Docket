@@ -25,7 +25,7 @@ function notices() {
 function others(rules, journey) {
   const listed = new Set(journey.steps.map((step) => step.id));
   const ticks = store.getTicks();
-  const rows = (rules?.papers || []).filter((p) => !p.sample && !listed.has(p.id))
+  const rows = (rules?.papers || []).filter((p) => !p.sample && p.listed !== false && !listed.has(p.id))
     .map((p) => row({ id: p.id, name: pick(p.name), state: ticks[p.id] ? "done" : "open" }));
   if (!rows.length) return "";
   return `<div class="section">

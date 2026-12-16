@@ -68,7 +68,7 @@ export function search(rules, text) {
   const query = text.trim().toLowerCase();
   if (!query) return [];
   return rules.papers
-    .filter((paper) => !paper.sample)
+    .filter((paper) => !paper.sample && paper.listed !== false)
     .filter((paper) => [...Object.values(paper.name), ...(paper.aliases || [])]
       .some((word) => word.toLowerCase().includes(query)))
     .map((paper) => paper.id);

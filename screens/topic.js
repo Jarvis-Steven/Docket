@@ -4,7 +4,7 @@ import { tr, pick, getRules, getJourney, linkRow, header, esc, icon, ICONS, TOPI
 // The list of papers in a topic that Docket supports.
 async function paperList(topicId) {
   const rules = await getRules();
-  let papers = (rules?.papers || []).filter((paper) => paper.topic === topicId);
+  let papers = (rules?.papers || []).filter((paper) => paper.topic === topicId && paper.listed !== false);
   if (!papers.length) {
     const sample = await getJourney();
     papers = [{ id: sample.id, name: sample.name, purpose: sample.purpose }];

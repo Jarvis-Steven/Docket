@@ -1,5 +1,5 @@
 // Service worker: keeps a copy of the whole app on the phone, so it opens with no internet.
-const CACHE = "docket-v2";
+const CACHE = "docket-v3";
 const FILES = [
   "./", "index.html", "styles.css", "app.js", "engine.js", "store.js", "sync.js", "i18n.js", "speak.js",
   "manifest.json", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "data/rules.json", "i18n/en.json", "i18n/ta.json", "i18n/hi.json",

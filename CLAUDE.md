@@ -47,7 +47,7 @@ Open http://localhost:8000. Opening `index.html` by double click will NOT work.
 
 ## Status, 16 Dec 2026, 17:05
 Akash is finishing the project alone, so the owner table above no longer blocks edits. All roles are built and on `main`:
-- [x] Rules data, engine, tests (`data/rules.json`, `engine.js`, `tests.html`, 15 checks; 6 certificates)
+- [x] Rules data, engine, tests (`data/rules.json`, `engine.js`, `tests.html`, 17 checks; 6 certificates with official what-to-carry lists)
 - [x] Storage and sync queue (`store.js`, `sync.js`), Google Sheet script (`apps-script/Code.gs`)
 - [x] Offline (`sw.js`, `manifest.json`), Tamil + Hindi + English, Listen
 - [x] All screens, logo (`icon.svg`), install to home screen

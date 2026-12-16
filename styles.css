@@ -257,3 +257,9 @@ a.item:active, button.item:active { background: var(--primary-tint); }
 /* The add-to-home-screen tile */
 .block.install { background: var(--ink); width: 100%; }
 .block.install img { flex: none; display: block; }
+
+/* "What to carry" rows: a small square bullet, shorter than a tappable row */
+.item.doc { min-height: 48px; }
+.item.doc i { flex: none; width: 10px; height: 10px; background: var(--primary); }
+.item.doc b { font-weight: 400; }
+.info .src { display: block; margin-top: 6px; color: var(--primary-dark); text-decoration: underline; }

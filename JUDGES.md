@@ -8,9 +8,9 @@ Open the site once with internet before you go on stage, so the phone has its of
 
 1. Pick **Tamil**. "My user finds English forms hard."
 2. Home. "One screen says what to do next."
-3. Open the **No Graduate certificate**. "Three steps, in order, with the place for each. The green or teal box is the rules engine answering *can I apply?*"
+3. Open the **No Graduate certificate**. "Three steps, in order, plus exactly what to carry. The green or teal box is the rules engine answering *can I apply?*"
 4. Press **Listen**. "For people who find reading hard."
-5. **Turn on airplane mode.** Open My papers and tick Nativity certificate. "No internet, still works. It says 1 change is waiting."
+5. **Turn on airplane mode.** Open My papers and tick Transfer certificates. "No internet, still works. It says 1 change is waiting."
 6. Go back to the paper page. "The answer changed to *you can apply*. The engine ran on the phone."
 7. **Copy details** tab. "Type your details once, then tap to paste them into the government form."
 
@@ -30,13 +30,13 @@ Open the site once with internet before you go on stage, so the phone has its of
 
 **Where does the Aadhaar number go?** Nowhere. It stays in localStorage on the phone and is never put in the sync queue. Only step id, done or not, time and a random device id are sent.
 
-**How do you know the government rules are right?** The No Graduate certificate comes from the DTE Tamil Nadu page linked in the app. Anything we could not confirm is marked "Not checked yet" or says "Ask at your e-Sevai centre". We show no fee or timeline because we did not find an official one.
+**How do you know the government rules are right?** The No Graduate certificate comes from the DTE Tamil Nadu page linked in the app. The document lists, the Rs 60 service charge and the two timelines come from the official e-Sevai service list (tnesevai.tn.gov.in), linked in the app. That page says nothing about who can apply, so we did not invent eligibility rules for the other certificates. Anything we could not confirm is marked "Not checked yet" or says "Ask at your e-Sevai centre".
 
 **What if the data has a mistake, like A needs B and B needs A?** The recursion keeps a `seen` set, so it stops. There is a test for it in `tests.html`.
 
 **Did you use AI?** Yes, we used Claude Code to help write code. I can open any of these files and walk through it.
 
-**What is not finished?** Six certificates are in, across five topics. Farming, Jobs and Health say coming soon. Only the two Education certificates have eligibility rules so far. Tamil and Hindi need review by more native readers.
+**What is not finished?** Six certificates are in, across five topics. Farming, Jobs and Health say coming soon. Only the two Education certificates ask eligibility questions so far. Tamil and Hindi need review by more native readers.
 
 ## Say this only if it is true by then
 - "Ticks arrive in our Google Sheet": only after you deploy `Code.gs` and paste the URL into `sync.js`.
