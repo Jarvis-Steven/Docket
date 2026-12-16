@@ -1,51 +1,59 @@
-// Home: what Docket is, the application you are working on, what you can do, and topics.
+// Home: the next paper to get, blocks for what you can do, and the topics.
 import { tr, store, getRules, getJourney, searchPapers, linkRow, header, esc, icon, ICONS, TOPICS } from "../app.js";
 
-// The card for the application in progress. It holds the one saffron button.
-function applicationCard(journey) {
+// The big green block: the next paper to get. It holds the one saffron button.
+function nextBlock(journey) {
   const total = journey.steps.length;
   const percent = total ? Math.round((journey.done / total) * 100) : 0;
-  const next = journey.next
-    ? `${tr("home.nextIs", "Next")}: <span class="strong">${esc(journey.next.name)}</span>`
-    : tr("home.allDone", "You have every paper on the list");
-  return `<div class="section">
-    <h2>${tr("home.yourApplication", "Your application")}</h2>
-    <div class="card">
-      <div>
-        <div class="strong">${esc(journey.name)}</div>
-        <div class="muted">${esc(journey.purpose)}</div>
-      </div>
-      <div class="row">
-        <div class="progress"><div style="width:${percent}%"></div></div>
-        <span class="muted">${journey.done} ${tr("home.of", "of")} ${total} ${tr("home.done", "done")}</span>
-      </div>
-      <div>${next}</div>
-      ${journey.sample ? `<span class="chip-unknown">${tr("common.sample", "Sample")}</span>` : ""}
-      <a class="btn-main" href="#/paper/${journey.id}">${tr("home.continue", "Continue")}</a>
+  const title = journey.next ? esc(journey.next.name) : tr("home.allDone", "You have every paper");
+  return `<div class="card green">
+    <div>
+      <span>${journey.next ? tr("home.nextPaper", "Your next paper") : esc(journey.name)}</span>
+      <div class="display">${title}</div>
     </div>
+    <div>${tr("home.for", "For")}: ${esc(journey.purpose)}</div>
+    <div class="row">
+      <div class="progress" style="background:#fff"><div style="width:${percent}%"></div></div>
+      <span>${journey.done} ${tr("home.of", "of")} ${total} ${tr("home.done", "done")}</span>
+    </div>
+    ${journey.sample ? `<span class="chip-unknown" style="background:#fff">${tr("common.sample", "Sample")}</span>` : ""}
+    <a class="btn-main" href="#/paper/${journey.id}">${tr("home.continue", "Continue")}</a>
   </div>`;
 }
 
-// The three things a person can do in Docket, each with a line that explains it.
+// One block with a big number on top and what it opens underneath.
+function numberBlock(href, number, title, what) {
+  return `<a class="block" href="${href}">
+    <span class="display">${number}</span>
+    <span class="block-text"><b>${title}</b><span>${what}</span></span>
+  </a>`;
+}
+
+// The three things a person can do in Docket, as blocks.
 function actions(journey) {
   return `<div class="section">
     <h2>${tr("home.canDo", "What you can do")}</h2>
-    <div class="list">
-      ${linkRow(`#/paper/${journey.id}`, ICONS.path, tr("home.seeSteps", "See the steps"), tr("home.seeStepsWhat", "Which paper to get first, and where"))}
-      ${linkRow("#/papers", ICONS.list, tr("home.tick", "Tick off your papers"), tr("home.tickWhat", "Mark what you already have"))}
-      ${linkRow(`#/copy/${journey.id}`, ICONS.copy, tr("home.fill", "Fill the form"), tr("home.fillWhat", "Copy your details in, one box at a time"))}
+    <div class="blocks">
+      ${numberBlock("#/papers", `${journey.done}/${journey.steps.length}`, tr("home.tick", "My papers"), tr("home.tickWhat", "Tick what you have"))}
+      ${numberBlock(`#/paper/${journey.id}`, journey.steps.length, tr("home.seeSteps", "Steps"), tr("home.seeStepsWhat", "What to get first"))}
+      <a class="block wide green" href="#/copy">
+        <span class="item-icon">${icon(ICONS.copy)}</span>
+        <span class="block-text grow"><b>${tr("home.copy", "Copy my details")}</b><span>${tr("home.copyWhat", "Aadhaar, PAN, name and more")}</span></span>
+        ${icon(ICONS.chevron, 20)}
+      </a>
     </div>
   </div>`;
 }
 
-// Every topic opens a page that says what it is and whether Docket has it yet.
+// Every topic as a block that says whether Docket has it yet.
 function topics() {
-  const rows = TOPICS.map((topic) => linkRow(`#/topic/${topic.id}`, topic.icon,
-    tr(`topic.${topic.id}`, topic.name),
-    topic.ready ? tr(`topic.${topic.id}.what`, topic.what) : tr("topic.notYet", "Not in Docket yet")));
+  const blocks = TOPICS.map((topic) => `<a class="block" href="#/topic/${topic.id}">
+    <span class="item-icon">${icon(topic.icon)}</span>
+    <span class="block-text"><b>${tr(`topic.${topic.id}`, topic.name)}</b><span>${topic.ready ? tr("topic.ready", "Ready") : tr("topic.soon", "Coming soon")}</span></span>
+  </a>`);
   return `<div class="section">
     <h2>${tr("home.topics", "Topics")}</h2>
-    <div class="list">${rows.join("")}</div>
+    <div class="blocks">${blocks.join("")}</div>
   </div>`;
 }
 
@@ -78,7 +86,7 @@ export async function render(container) {
     })}
     <div class="body">
       <div id="results"></div>
-      ${applicationCard(journey)}
+      ${nextBlock(journey)}
       ${actions(journey)}
       ${topics()}
     </div>

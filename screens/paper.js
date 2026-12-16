@@ -48,7 +48,7 @@ export async function render(container, params) {
       </div>
       ${sourceNote(journey.paper)}
       <div class="stack">
-        <a class="btn-main" href="#/copy/${esc(journey.id)}">${tr("paper.copy", "Fill the form")}</a>
+        <a class="btn-main" href="#/copy">${tr("paper.copy", "Fill the form")}</a>
         <a class="btn-plain" href="#/papers">${tr("paper.tick", "Tick off your papers")}</a>
         <a class="btn-text" href="#/map/${esc(journey.id)}">${tr("paper.seeMap", "See how the steps connect")}</a>
       </div>

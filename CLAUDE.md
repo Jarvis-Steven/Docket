@@ -8,7 +8,7 @@ Docket is a mobile web app (PWA) for people in Tamil Nadu, many of whom find rea
 Judged on: first useful screen under 3s on a cheap Android phone, Tamil + Hindi + English (content too), core task works offline and syncs later, tested with 3 real users on film.
 
 ## Design
-https://claude.ai/artifact/1ocvaJPMJcn6vzvqwsc6zE is where the screens and flow came from. **The look is now a calm productivity style and `styles.css` wins over the canvas:** flat teal header, white cards with hairline borders, one saffron button per screen, list rows with a title and a line saying what they do, a flat bottom tab bar. No thick button edges, ripples, bouncing or looping animation. System fonts, body text at least 16px.
+https://claude.ai/artifact/1ocvaJPMJcn6vzvqwsc6zE is where the screens and flow came from. **The look is now a calm productivity style and `styles.css` wins over the canvas:** teal header with a rounded sheet over it, filled blocks with no outlines (`.blocks` + `.block`, `.card.green`, `.display` for big text), one saffron button per screen, a flat bottom tab bar. No thick button edges, ripples, bouncing or looping animation. System fonts, body text at least 16px.
 
 Build screens from the shared parts: `header()`, `linkRow()`, `statusChip()` in `app.js` and `.card`, `.list` + `.item`, `.steps`, `.choices`, `.info`, `.btn-main` / `.btn-plain` / `.btn-text` in `styles.css`. Get steps and progress from `getJourney(paperId)` so every screen shows the same numbers.
 
@@ -67,5 +67,5 @@ git checkout origin/design-screens -- screens/paper.js
 - Those helpers call `i18n.js`, `store.js`, `speak.js`, `engine.js` if the function exists and use a simple fallback if it doesn't. **So just export the functions named in the contract and the screens pick them up. You don't need to edit `app.js`.**
 - Always wrap user-typed text in `esc()` before putting it in HTML.
 
-## Open question
-The contract has no plain `#/copy` route, so the Copy tab links to `#/copy/no_graduate_cert`. D to confirm that is fine.
+## Copy page
+`#/copy` shows one block per card, `#/copy/personal` and `#/copy/aadhaar` (or `pan`, `ration`, `voter`, `licence`, `passport`) open a block. Card numbers are saved with `store.getCards()` / `store.saveCard()` in the `docket.cards` key, on the phone only. **D: never add `docket.cards` to the sync queue or send it to Apps Script.**

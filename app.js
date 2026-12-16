@@ -52,8 +52,14 @@ export const store = {
   setTick: (id, done) => storeFile.setTick ? storeFile.setTick(id, done)
     : writeJson("docket.ticks", { ...readJson("docket.ticks", {}), [id]: done }),
   waitingToSync: () => storeFile.getQueue ? storeFile.getQueue().length : 0,
-  deleteAll: () => storeFile.deleteAll ? storeFile.deleteAll()
-    : Object.keys(localStorage).filter((k) => k.startsWith("docket.")).forEach((k) => localStorage.removeItem(k)),
+  // Card numbers (Aadhaar, PAN...) stay on the phone. They never go through store.js or sync.
+  getCards: () => readJson("docket.cards", {}),
+  saveCard: (id, value) => writeJson("docket.cards", { ...readJson("docket.cards", {}), [id]: value }),
+  deleteAll: () => {
+    localStorage.removeItem("docket.cards");
+    if (storeFile.deleteAll) return storeFile.deleteAll();
+    Object.keys(localStorage).filter((k) => k.startsWith("docket.")).forEach((k) => localStorage.removeItem(k));
+  },
 };
 
 // Rules from engine.js, or null if Member B and C have not finished yet.
@@ -195,7 +201,8 @@ const routes = [
   { path: /^#\/topic\/(?<topicId>[\w-]+)$/, file: "topic", nav: true },
   { path: /^#\/paper\/(?<paperId>[\w-]+)$/, file: "paper", nav: false },
   { path: /^#\/map\/(?<paperId>[\w-]+)$/, file: "stepmap", nav: false },
-  { path: /^#\/copy\/(?<paperId>[\w-]+)$/, file: "copy", nav: false },
+  { path: /^#\/copy$/, file: "copy", nav: true },
+  { path: /^#\/copy\/(?<blockId>[\w-]+)$/, file: "copy", nav: true },
   { path: /^#\/papers$/, file: "papers", nav: true },
   { path: /^#\/me$/, file: "me", nav: true },
 ];
