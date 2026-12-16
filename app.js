@@ -5,6 +5,7 @@ import * as i18n from "./i18n.js";
 import * as storeFile from "./store.js";
 import * as speakFile from "./speak.js";
 import * as engine from "./engine.js";
+import { startSync } from "./sync.js";
 
 // Returns translated text, or the English we pass in if the key does not exist yet.
 export function tr(key, english, vars = {}) {
@@ -95,8 +96,8 @@ function withStates(steps, ticks) {
 export async function getJourney(paperId = "no_graduate_cert") {
   const rules = await getRules();
   const paper = rules?.papers?.find((p) => p.id === paperId) || null;
-  const sample = !(paper && engine.getSteps);
-  const raw = sample ? withStates(sampleSteps, store.getTicks()) : engine.getSteps(rules, paperId, store.getTicks());
+  const sample = !paper || paper.sample;
+  const raw = !paper ? withStates(sampleSteps, store.getTicks()) : engine.getSteps(rules, paperId, store.getTicks());
   const ask = tr("common.askEsevai", "Ask at your e-Sevai centre");
   const steps = raw.map((s) => ({ ...s, name: pick(s.name), where: pick(s.where) || ask }));
   return {
@@ -106,6 +107,16 @@ export async function getJourney(paperId = "no_graduate_cert") {
     done: steps.filter((s) => s.state === "done").length,
     next: steps.find((s) => s.state === "next") || null,
   };
+}
+
+// Can this person apply for this paper? Asks the rules engine. Null if rules did not load.
+export async function getEligibility(paperId) {
+  const rules = await getRules();
+  if (!rules) return null;
+  const result = engine.evaluate(rules, store.getAnswers(), store.getTicks()).find((r) => r.paperId === paperId);
+  if (!result) return null;
+  const reasons = result.reasons.map((r) => ({ ...r, text: pick(rules.questions.find((q) => q.id === r.questionId)?.text) }));
+  return { ...result, reasons };
 }
 
 // The word shown for a step's state. Status is never colour alone.
@@ -258,3 +269,12 @@ window.addEventListener("hashchange", showScreen);
 if (!store.getProfile() && !location.hash.startsWith("#/signup")) location.hash = "#/lang";
 else if (!location.hash) location.hash = "#/home";
 showScreen();
+startSync();
+
+// Home and My papers show the internet and sync state, so redraw them when it changes.
+["online", "offline", "docket-sync"].forEach((name) => window.addEventListener(name, () => {
+  if (["#/home", "#/papers"].includes(location.hash)) showScreen();
+}));
+
+// Turns on offline support. The app still works if the browser says no.
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

@@ -205,3 +205,30 @@ a.item:active, button.item:active { background: var(--primary-tint); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* The big "can I apply?" answer on the paper page */
+.answer-tile { display: flex; gap: 12px; align-items: flex-start; padding: 16px; color: #fff; background: var(--primary-2); }
+.answer-tile svg { flex: none; }
+.answer-tile div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.answer-tile b { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.answer-tile.ok { background: var(--done); }
+.answer-tile.wait { background: var(--primary-dark); }
+.answer-tile.no { background: var(--no); }
+
+/* Progress line inside the home tile */
+.tile-progress { display: block; height: 6px; margin-top: 8px; background: rgba(255,255,255,.25); }
+.tile-progress i { display: block; height: 100%; background: var(--accent); }
+
+/* Internet status at the bottom of Home */
+.netline { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); }
+.netline i { width: 10px; height: 10px; background: var(--warn); }
+.netline.on i { background: var(--done); }
+
+/* Tiles flip in one after another, like a Windows Phone start screen. Once, never looping. */
+#app.enter .block { animation: tile .4s var(--ease) both; transform-origin: left center; }
+#app.enter .block:nth-child(2) { animation-delay: .05s; }
+#app.enter .block:nth-child(3) { animation-delay: .1s; }
+#app.enter .block:nth-child(4) { animation-delay: .15s; }
+#app.enter .block:nth-child(n+5) { animation-delay: .2s; }
+@keyframes tile { from { opacity: 0; transform: perspective(700px) rotateY(-50deg); } }
+@media (prefers-reduced-motion: reduce) { #app.enter .block { animation: none !important; } }

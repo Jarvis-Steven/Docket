@@ -16,7 +16,8 @@ function notices() {
   const waiting = store.waitingToSync();
   const lines = [];
   if (!navigator.onLine) lines.push(tr("papers.offline", "No internet. Your ticks are still saved."));
-  if (waiting) lines.push(`${waiting} ${tr("papers.waiting", "changes will sync when you are online")}`);
+  if (waiting) lines.push(`${waiting} ${tr("papers.waiting", "changes waiting to be sent")}`);
+  else if (Object.keys(store.getTicks()).length) lines.push(tr("papers.allSent", "Everything is saved and sent"));
   return lines.map((text) => `<div class="info">${icon(ICONS.info)}<span>${text}</span></div>`).join("");
 }
 

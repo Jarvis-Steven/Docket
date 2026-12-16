@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Docket engine tests</title>
+<body style="font: 16px/1.7 monospace; padding: 16px">
+<h1>Docket engine tests</h1>
+<pre id="out">Running...</pre>
+<script type="module">
+import { loadRules, evaluate, getSteps, search } from "./engine.js";
+
+const rules = await loadRules();
+const lines = [];
+// Prints PASS or FAIL for one check.
+function check(name, ok) { lines.push((ok ? "PASS  " : "FAIL  ") + name); }
+// Shortcut: the result for the No Graduate certificate.
+function result(answers, ticks) {
+  return evaluate(rules, answers, ticks).find((r) => r.paperId === "no_graduate_cert");
+}
+const good = { family_graduate: false, sibling_used: false, lives_tn: true };
+const ids = (ticks) => getSteps(rules, "no_graduate_cert", ticks).map((s) => s.id).join(" > ");
+const states = (ticks) => getSteps(rules, "no_graduate_cert", ticks).map((s) => s.state).join(" ");
+
+check("no answers gives unknown", result({}).status === "unknown");
+check("a graduate in the family gives not_eligible", result({ ...good, family_graduate: true }).status === "not_eligible");
+check("sibling used it gives not_eligible", result({ ...good, sibling_used: true }).status === "not_eligible");
+check("an unchecked rule comes back verified: false", result({ ...good, sibling_used: true }).reasons[0].verified === false);
+check("good answers but no nativity gives needs", result(good, {}).status === "needs");
+check("good answers and nativity done gives ready", result(good, { nativity_cert: true }).status === "ready");
+check("steps come in order, prerequisite first", ids({}) === "nativity_cert > no_graduate_cert > submit_tnea");
+check("nothing ticked: first is next, rest locked", states({}) === "next locked locked");
+check("ticking nativity makes no_graduate next", states({ nativity_cert: true }) === "done next locked");
+check("all ticked: all done", states({ nativity_cert: true, no_graduate_cert: true, submit_tnea: true }) === "done done done");
+check("search 'grad' finds no_graduate_cert", search(rules, "grad").includes("no_graduate_cert"));
+check("search works in Tamil", search(rules, "இருப்பிட").includes("nativity_cert"));
+check("search hides sample papers", !search(rules, "income").length);
+const loop = { papers: [{ id: "a", needs: ["b"] }, { id: "b", needs: ["a"] }] };
+check("a loop in the data does not freeze the app", getSteps(loop, "a").length === 2);
+
+document.getElementById("out").textContent = lines.join("\n");
+</script>
+</body>

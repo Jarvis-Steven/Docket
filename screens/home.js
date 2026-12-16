@@ -1,5 +1,5 @@
 // Home: same layout as the Copy page. One green block on top, then icon blocks.
-import { tr, store, getRules, getJourney, searchPapers, linkRow, header, esc, icon, ICONS, TOPICS } from "../app.js";
+import { tr, pick, store, getRules, getJourney, searchPapers, linkRow, header, esc, icon, ICONS, TOPICS } from "../app.js";
 
 // The wide green block: the next paper to get, and how far along you are.
 function nextBlock(journey) {
@@ -10,12 +10,20 @@ function nextBlock(journey) {
   const sample = journey.sample ? ` · ${tr("common.sample", "Sample")}` : "";
   return `<a class="block wide green" href="#/paper/${journey.id}">
     <span class="item-icon">${icon(ICONS.doc)}</span>
-    <span class="block-text grow"><b>${title}</b><span>${progress}${sample}</span></span>
+    <span class="block-text grow"><b>${title}</b><span>${progress}${sample}</span>
+      <span class="tile-progress"><i style="width:${Math.round((journey.done / (journey.steps.length || 1)) * 100)}%"></i></span></span>
     ${icon(ICONS.chevron, 20)}
   </a>`;
 }
 
-// One white block: icon on top, then a name and a short line.
+// A small line that says whether the phone has internet right now.
+function netLine() {
+  return navigator.onLine
+    ? `<div class="netline on"><i></i>${tr("home.online", "Online")}</div>`
+    : `<div class="netline"><i></i>${tr("home.offline", "No internet. Docket still works.")}</div>`;
+}
+
+// One tile: icon on top, then a name and a short line.
 function block(href, paths, title, what) {
   return `<a class="block" href="${href}">
     <span class="item-icon">${icon(paths)}</span>
@@ -53,7 +61,7 @@ function showResults(box, text, rules, journey) {
   if (!query) { box.innerHTML = ""; return; }
   const rows = searchPapers(rules, query).map((id) => {
     const paper = rules?.papers?.find((p) => p.id === id);
-    const name = paper ? paper.name.en : journey.name;
+    const name = paper ? pick(paper.name) : journey.name;
     return linkRow(`#/paper/${esc(id)}`, ICONS.doc, esc(name), tr("home.openSteps", "Open the steps"));
   });
   box.innerHTML = rows.length
@@ -79,6 +87,7 @@ export async function render(container) {
       ${nextBlock(journey)}
       ${actions(journey)}
       ${topics()}
+      ${netLine()}
     </div>
   </div>`;
 

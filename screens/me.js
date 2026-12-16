@@ -2,7 +2,10 @@
 import { tr, getLang, setLang, store, linkRow, header, esc, icon, ICONS } from "../app.js";
 
 const languages = [["ta", "தமிழ்"], ["hi", "हिन्दी"], ["en", "English"]];
-const sizes = [["1", "Normal"], ["1.15", "Large"], ["1.3", "Largest"]];
+// The three text sizes, with their names in the current language.
+function getSizes() {
+  return [["1", tr("me.size.normal", "Normal")], ["1.15", tr("me.size.large", "Large")], ["1.3", tr("me.size.largest", "Largest")]];
+}
 
 // A row of choice buttons where the current value is selected.
 function choices(kind, options, current) {
@@ -38,7 +41,7 @@ export function render(container) {
       </div>
       <div class="section">
         <h2>${tr("me.textSize", "Text size")}</h2>
-        ${choices("size", sizes, size)}
+        ${choices("size", getSizes(), size)}
       </div>
       <div class="section">
         <h2>${tr("me.about", "About Docket")}</h2>
