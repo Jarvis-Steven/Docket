@@ -45,21 +45,18 @@ Open http://localhost:8000. Opening `index.html` by double click will NOT work.
 - [x] `screens/home.js`: greeting, search, next-step card, topic tiles
 - [x] `screens/topic.js`: papers in one topic
 
-## Ready to take, on branch `design-screens` (not merged)
-First versions of the B and D screens, built from the design so nobody starts from a blank file. The owner should read them, change what they like and merge or copy them. To take only your own file:
-```
-git fetch
-git checkout origin/design-screens -- screens/paper.js
-```
-- `paper.js`, `stepmap.js` (B)
-- `copy.js`, `papers.js`, `me.js` (D)
+## Status, 16 Dec 2026, 17:05
+Akash is finishing the project alone, so the owner table above no longer blocks edits. All roles are built and on `main`:
+- [x] Rules data, engine, tests (`data/rules.json`, `engine.js`, `tests.html`, 14 checks)
+- [x] Storage and sync queue (`store.js`, `sync.js`), Google Sheet script (`apps-script/Code.gs`)
+- [x] Offline (`sw.js`, `manifest.json`), Tamil + Hindi + English, Listen
+- [x] All screens
+- [ ] Put online: GitHub Pages from branch `gh-pages` (needs switching on in the repo settings)
+- [ ] Deploy `Code.gs` and paste its URL into `SHEET_URL` in `sync.js`; until then ticks wait on the phone
+- [ ] Test on a real phone in airplane mode, film 3 users
+- [ ] Native reader check of Tamil and Hindi
 
-## Still to do
-- [ ] **B**: `engine.js` (`loadRules`, `evaluate`, `getSteps`, `search`), `tests.html`. Show not-eligible reasons in `paper.js`. Feed real data into `stepmap.js` (it is all Sample now).
-- [ ] **C**: `data/rules.json` with sourced facts, `i18n.js`, the three language files, `speak.js`. Keys to translate are the first argument of every `tr("some.key", "English text")` call. Check the "Why we ask" text in `signup.js` (`signup.whyGraduate`) against a real source; it came from the design and is not verified.
-- [ ] **D**: `store.js`, `sync.js`, `Code.gs`, `sw.js`, `manifest.json`, finish copy / papers / me.
-- [ ] **A**: translate-check all screens once C is done, deploy online.
-- [ ] **Everyone**: test with 3 real users and film it.
+Demo script and judge Q&A are in `JUDGES.md`.
 
 ## How the code fits together
 - `app.js` reads the URL hash, finds the route and calls `render(container, params)` from the matching file in `screens/`.

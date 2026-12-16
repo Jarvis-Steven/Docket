@@ -232,3 +232,8 @@ a.item:active, button.item:active { background: var(--primary-tint); }
 #app.enter .block:nth-child(n+5) { animation-delay: .2s; }
 @keyframes tile { from { opacity: 0; transform: perspective(700px) rotateY(-50deg); } }
 @media (prefers-reduced-motion: reduce) { #app.enter .block { animation: none !important; } }
+
+/* Long web addresses and long Tamil words wrap instead of pushing the page sideways */
+#app { overflow-wrap: anywhere; }
+#app .grow, #app .item-text, #app .step > * { min-width: 0; }
+#app .blocks { overflow: hidden; }
