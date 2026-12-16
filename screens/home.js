@@ -1,5 +1,5 @@
 // Home: same layout as the Copy page. One green block on top, then icon blocks.
-import { tr, pick, store, getRules, getJourney, searchPapers, linkRow, header, esc, icon, ICONS, TOPICS } from "../app.js";
+import { tr, pick, store, getRules, getJourney, searchPapers, linkRow, header, esc, icon, ICONS, TOPICS, isInstalled, installApp } from "../app.js";
 
 // The wide green block: the next paper to get, and how far along you are.
 function nextBlock(journey) {
@@ -24,9 +24,9 @@ function netLine() {
 }
 
 // One tile: icon on top, then a name and a short line.
-function block(href, paths, title, what) {
-  return `<a class="block" href="${href}">
-    <span class="item-icon">${icon(paths)}</span>
+function block(href, paths, title, what, extra = "", big = "") {
+  return `<a class="block ${extra}" href="${href}">
+    ${big ? `<span class="tile-count">${big}</span>` : `<span class="item-icon">${icon(paths)}</span>`}
     <span class="block-text"><b>${title}</b><span>${what}</span></span>
   </a>`;
 }
@@ -36,7 +36,7 @@ function actions(journey) {
   return `<div class="section">
     <h2>${tr("home.canDo", "What you can do")}</h2>
     <div class="blocks">
-      ${block("#/papers", ICONS.list, tr("home.tick", "My papers"), tr("home.tickWhat", "Tick what you have"))}
+      ${block("#/papers", ICONS.list, tr("home.tick", "My papers"), tr("home.tickWhat", "Tick what you have"), "", `${journey.done}/${journey.steps.length}`)}
       ${block(`#/paper/${journey.id}`, ICONS.path, tr("home.seeSteps", "Steps"), tr("home.seeStepsWhat", "What to get first"))}
       ${block("#/copy", ICONS.copy, tr("home.copy", "Copy details"), tr("home.copyWhat", "Aadhaar, PAN, name"))}
       ${block(`#/map/${journey.id}`, ICONS.info, tr("home.map", "How it works"), tr("home.mapWhat", "How the steps connect"))}
@@ -48,11 +48,20 @@ function actions(journey) {
 function topics() {
   const blocks = TOPICS.map((topic) => block(`#/topic/${topic.id}`, topic.icon,
     tr(`topic.${topic.id}`, topic.name),
-    topic.ready ? tr("topic.ready", "Ready") : tr("topic.soon", "Coming soon")));
+    topic.ready ? tr("topic.ready", "Ready") : tr("topic.soon", "Coming soon"), topic.ready ? "" : "soon"));
   return `<div class="section">
     <h2>${tr("home.topics", "Topics")}</h2>
-    <div class="blocks">${blocks.join("")}</div>
+    <div class="blocks small">${blocks.join("")}</div>
   </div>`;
+}
+
+// The tile that puts Docket on the phone's home screen. Hidden once it is there.
+function installTile() {
+  if (isInstalled()) return "";
+  return `<button class="block wide install" id="install">
+    <img src="icon.svg" alt="" width="52" height="52">
+    <span class="block-text grow"><b>${tr("install.title", "Put Docket on your home screen")}</b><span>${tr("install.what", "Opens like an app, even with no internet")}</span></span>
+  </button>`;
 }
 
 // Fills the results box while the person types in the search field.
@@ -87,10 +96,12 @@ export async function render(container) {
       ${nextBlock(journey)}
       ${actions(journey)}
       ${topics()}
+      ${installTile()}
       ${netLine()}
     </div>
   </div>`;
 
+  container.querySelector("#install")?.addEventListener("click", installApp);
   const box = container.querySelector("#results");
   box.hidden = true;
   container.querySelector("#search").addEventListener("input", (event) => {

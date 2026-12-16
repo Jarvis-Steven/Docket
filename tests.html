@@ -31,7 +31,8 @@ check("ticking nativity makes no_graduate next", states({ nativity_cert: true })
 check("all ticked: all done", states({ nativity_cert: true, no_graduate_cert: true, submit_tnea: true }) === "done done done");
 check("search 'grad' finds no_graduate_cert", search(rules, "grad").includes("no_graduate_cert"));
 check("search works in Tamil", search(rules, "இருப்பிட").includes("nativity_cert"));
-check("search hides sample papers", !search(rules, "income").length);
+check("search hides sample papers", !search({ papers: [{ id: "x", name: { en: "Fake" }, sample: true }] }, "fake").length);
+check("search finds the income certificate", search(rules, "income").includes("income_cert"));
 const loop = { papers: [{ id: "a", needs: ["b"] }, { id: "b", needs: ["a"] }] };
 check("a loop in the data does not freeze the app", getSteps(loop, "a").length === 2);
 

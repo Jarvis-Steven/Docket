@@ -116,7 +116,33 @@ export async function getEligibility(paperId) {
   const result = engine.evaluate(rules, store.getAnswers(), store.getTicks()).find((r) => r.paperId === paperId);
   if (!result) return null;
   const reasons = result.reasons.map((r) => ({ ...r, text: pick(rules.questions.find((q) => q.id === r.questionId)?.text) }));
-  return { ...result, reasons };
+  const hasRules = rules.papers.find((p) => p.id === paperId)?.conditions.length > 0;
+  return { ...result, reasons, hasRules };
+}
+
+// Android Chrome sends this event. We keep it so our own tile can open the install box later.
+let installEvent = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installEvent = event;
+});
+
+// True when Docket was opened from the phone's home screen.
+export function isInstalled() {
+  return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+}
+
+// Opens the phone's install box, or explains how to do it by hand.
+export async function installApp() {
+  if (installEvent) {
+    installEvent.prompt();
+    await installEvent.userChoice;
+    installEvent = null;
+  } else if (/iPhone|iPad/.test(navigator.userAgent)) {
+    alert(tr("install.iphone", "In Safari, tap the Share button, then tap Add to Home Screen."));
+  } else {
+    alert(tr("install.android", "In Chrome, tap the three dots at the top, then tap Add to Home screen."));
+  }
 }
 
 // The word shown for a step's state. Status is never colour alone.
@@ -169,12 +195,12 @@ export const ICONS = {
 // The topics on Home. `what` explains each one in plain words.
 export const TOPICS = [
   { id: "education", name: "Education", what: "Papers for school and college", ready: true, icon: ICONS.cap },
-  { id: "income", name: "Income", what: "Papers about how much your family earns", icon: '<path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l6 6"/>' },
-  { id: "community", name: "Community", what: "Papers about which community you belong to", icon: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.5 3-5 6-5s6 1.5 6 5"/><path d="M15 14c3 0 6 1 6 4"/>' },
-  { id: "residence", name: "Residence", what: "Papers about where you live", icon: ICONS.home },
+  { id: "income", ready: true, name: "Income", what: "Papers about how much your family earns", icon: '<path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l6 6"/>' },
+  { id: "community", ready: true, name: "Community", what: "Papers about which community you belong to", icon: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.5 3-5 6-5s6 1.5 6 5"/><path d="M15 14c3 0 6 1 6 4"/>' },
+  { id: "residence", ready: true, name: "Residence", what: "Papers about where you live", icon: ICONS.home },
   { id: "farming", name: "Farming", what: "Papers about farm land and farm work", icon: '<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/>' },
   { id: "jobs", name: "Jobs", what: "Papers you may need to apply for work", icon: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/><path d="M3 13h18"/>' },
-  { id: "family", name: "Family", what: "Papers about births, marriages and deaths", icon: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>' },
+  { id: "family", ready: true, name: "Family", what: "Papers about births, marriages and deaths", icon: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>' },
   { id: "health", name: "Health", what: "Papers about illness or disability", icon: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>' },
 ];
 

@@ -20,7 +20,7 @@ Open the site once with internet before you go on stage, so the phone has its of
 | `data/rules.json` | The certificates, their rules and sources | "Facts are data. Adding a certificate means editing JSON, not code." |
 | `engine.js` | Decides eligibility and the order of steps | "`getSteps` is a recursive function: before adding a paper, it adds everything that paper needs." |
 | `store.js` | Saves on the phone | "localStorage. Every tick is also pushed into a queue." |
-| `sync.js` + `apps-script/Code.gs` | The backend | "When internet is back, the queue is POSTed to a Google Apps Script, which adds rows to a Google Sheet. The queue is only cleared if the server says ok." |
+| `sync.js` + `apps-script/Code.gs` | The backend | "When internet is back, the queue is POSTed to a Google Apps Script, which writes to a Google Sheet with two tables: Events (every tick, the history) and Progress (one row per phone and paper, updated in place). The queue is only cleared if the server says ok." |
 | `sw.js` | Offline | "A service worker caches every file on the first visit and answers from the cache first." |
 
 ## Questions they will probably ask
@@ -36,7 +36,7 @@ Open the site once with internet before you go on stage, so the phone has its of
 
 **Did you use AI?** Yes, we used Claude Code to help write code. I can open any of these files and walk through it.
 
-**What is not finished?** Only Education has real papers. The other topics say coming soon. Tamil and Hindi need review by more native readers.
+**What is not finished?** Six certificates are in, across five topics. Farming, Jobs and Health say coming soon. Only the two Education certificates have eligibility rules so far. Tamil and Hindi need review by more native readers.
 
 ## Say this only if it is true by then
 - "Ticks arrive in our Google Sheet": only after you deploy `Code.gs` and paste the URL into `sync.js`.

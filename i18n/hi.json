@@ -53,7 +53,7 @@
  "topic.ready": "तैयार",
  "topic.soon": "जल्द आएगा",
  "topic.papers": "इन कागज़ों की तैयारी करें",
- "topic.notYetLong": "ये कागज़ अभी Docket में नहीं हैं. अभी सिर्फ पढ़ाई वाले हैं.",
+ "topic.notYetLong": "ये कागज़ अभी Docket में नहीं हैं.",
  "topic.whatNow": "अभी आप क्या करें",
  "topic.now1": "अपने ई-सेवा केंद्र जाएँ",
  "topic.now2": "बताएँ आपको कौन सा कागज़ चाहिए",
@@ -183,5 +183,14 @@
  "me.about": "Docket के बारे में",
  "me.aboutText": "Docket आपके कागज़ तैयार करने में मदद करता है. यह सरकारी ऐप नहीं है और किसी चीज़ को मंज़ूर नहीं कर सकता. आपकी जानकारी इस फ़ोन में सेव है.",
  "me.delete": "मेरा सारा डेटा मिटाएँ",
- "me.deleteConfirm": "इस फ़ोन से आपका सारा डेटा मिटा दें? यह वापस नहीं आएगा."
+ "me.deleteConfirm": "इस फ़ोन से आपका सारा डेटा मिटा दें? यह वापस नहीं आएगा.",
+ "install.title": "Docket को अपनी होम स्क्रीन पर लगाएँ",
+ "install.what": "बिना इंटरनेट भी ऐप की तरह खुलेगा",
+ "install.iphone": "Safari में Share बटन दबाएँ, फिर Add to Home Screen दबाएँ.",
+ "install.android": "Chrome में ऊपर तीन बिंदु दबाएँ, फिर Add to Home screen दबाएँ.",
+ "paper.share": "ये कदम WhatsApp पर भेजें",
+ "paper.shareWhat": "परिवार या दोस्त को",
+ "paper.nearby": "पास का ई-सेवा केंद्र खोजें",
+ "paper.nearbyWhat": "Google Maps खुलेगा",
+ "papers.other": "दूसरे कागज़"
 }

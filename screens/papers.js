@@ -1,13 +1,13 @@
 // My papers: a checklist of the same steps the paper page shows.
 // Member D: ticks go through store.setTick(), so the sync queue fills once store.js exists.
-import { tr, store, getJourney, statusChip, header, esc, icon, ICONS } from "../app.js";
+import { tr, pick, store, getRules, getJourney, statusChip, header, esc, icon, ICONS } from "../app.js";
 
 // One row with a tick box. The whole row is tappable.
 function row(step) {
   const done = step.state === "done";
   return `<button class="item" data-id="${esc(step.id)}" aria-pressed="${done}">
     <span class="check${done ? " on" : ""}">${done ? icon(ICONS.check, 20, 2.8) : ""}</span>
-    <span class="item-text" style="gap:4px;align-items:flex-start"><b>${esc(step.name)}</b>${statusChip(step.state)}</span>
+    <span class="item-text" style="gap:4px;align-items:flex-start"><b>${esc(step.name)}</b>${step.state === "open" ? "" : statusChip(step.state)}</span>
   </button>`;
 }
 
@@ -21,9 +21,22 @@ function notices() {
   return lines.map((text) => `<div class="info">${icon(ICONS.info)}<span>${text}</span></div>`).join("");
 }
 
+// The certificates that are not part of the steps above, so people can tick those too.
+function others(rules, journey) {
+  const listed = new Set(journey.steps.map((step) => step.id));
+  const ticks = store.getTicks();
+  const rows = (rules?.papers || []).filter((p) => !p.sample && !listed.has(p.id))
+    .map((p) => row({ id: p.id, name: pick(p.name), state: ticks[p.id] ? "done" : "open" }));
+  if (!rows.length) return "";
+  return `<div class="section">
+    <h2>${tr("papers.other", "Other papers")}</h2>
+    <div class="list">${rows.join("")}</div>
+  </div>`;
+}
+
 // Draws the checklist and redraws it after every tap.
 export async function render(container) {
-  const journey = await getJourney();
+  const [rules, journey] = await Promise.all([getRules(), getJourney()]);
   const total = journey.steps.length;
   const percent = total ? Math.round((journey.done / total) * 100) : 0;
   container.innerHTML = `<div class="screen">
@@ -40,6 +53,7 @@ export async function render(container) {
         <div class="list">${journey.steps.map(row).join("")}</div>
         ${journey.sample ? `<span class="chip-unknown">${tr("common.sample", "Sample")}</span>` : ""}
       </div>
+      ${others(rules, journey)}
       <div class="spacer"></div>
       <p class="muted center">${tr("papers.note", "Ticking everything means you are ready to apply. Only the government office can approve it.")}</p>
     </div>

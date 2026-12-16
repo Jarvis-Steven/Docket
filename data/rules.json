@@ -1,71 +1,331 @@
 {
   "version": "2026-12-16",
   "topics": [
-    { "id": "education", "name": { "en": "Education", "ta": "கல்வி", "hi": "शिक्षा" }, "icon": "cap" }
+    {
+      "id": "education",
+      "name": {
+        "en": "Education",
+        "ta": "கல்வி",
+        "hi": "शिक्षा"
+      },
+      "icon": "cap"
+    }
   ],
   "questions": [
-    { "id": "family_graduate", "icon": "cap",
-      "text": { "en": "Is anyone in your family a graduate?", "ta": "உங்கள் குடும்பத்தில் யாராவது பட்டம் படித்திருக்கிறார்களா?", "hi": "क्या आपके परिवार में कोई ग्रेजुएट है?" } },
-    { "id": "lives_tn", "icon": "home",
-      "text": { "en": "Do you live in Tamil Nadu?", "ta": "நீங்கள் தமிழ்நாட்டில் வசிக்கிறீர்களா?", "hi": "क्या आप तमिलनाडु में रहते हैं?" } },
-    { "id": "sibling_used", "icon": "person",
-      "text": { "en": "Has your brother or sister already used this concession?", "ta": "உங்கள் அண்ணன், தம்பி, அக்கா அல்லது தங்கை ஏற்கனவே இந்தச் சலுகையைப் பெற்றிருக்கிறார்களா?", "hi": "क्या आपके भाई या बहन यह छूट पहले ले चुके हैं?" } }
+    {
+      "id": "family_graduate",
+      "icon": "cap",
+      "text": {
+        "en": "Is anyone in your family a graduate?",
+        "ta": "உங்கள் குடும்பத்தில் யாராவது பட்டம் படித்திருக்கிறார்களா?",
+        "hi": "क्या आपके परिवार में कोई ग्रेजुएट है?"
+      }
+    },
+    {
+      "id": "lives_tn",
+      "icon": "home",
+      "text": {
+        "en": "Do you live in Tamil Nadu?",
+        "ta": "நீங்கள் தமிழ்நாட்டில் வசிக்கிறீர்களா?",
+        "hi": "क्या आप तमिलनाडु में रहते हैं?"
+      }
+    },
+    {
+      "id": "sibling_used",
+      "icon": "person",
+      "text": {
+        "en": "Has your brother or sister already used this concession?",
+        "ta": "உங்கள் அண்ணன், தம்பி, அக்கா அல்லது தங்கை ஏற்கனவே இந்தச் சலுகையைப் பெற்றிருக்கிறார்களா?",
+        "hi": "क्या आपके भाई या बहन यह छूट पहले ले चुके हैं?"
+      }
+    }
   ],
   "papers": [
     {
       "id": "nativity_cert",
       "topic": "education",
-      "name": { "en": "Nativity certificate", "ta": "இருப்பிடச் சான்றிதழ்", "hi": "मूल निवास प्रमाणपत्र" },
-      "aliases": ["nativity", "native", "REV-102"],
-      "purpose": { "en": "Shows that you belong to Tamil Nadu", "ta": "நீங்கள் தமிழ்நாட்டைச் சேர்ந்தவர் என்று காட்டும்", "hi": "यह दिखाता है कि आप तमिलनाडु के हैं" },
+      "name": {
+        "en": "Nativity certificate",
+        "ta": "இருப்பிடச் சான்றிதழ்",
+        "hi": "मूल निवास प्रमाणपत्र"
+      },
+      "aliases": [
+        "nativity",
+        "native",
+        "REV-102"
+      ],
+      "purpose": {
+        "en": "Shows that you belong to Tamil Nadu",
+        "ta": "நீங்கள் தமிழ்நாட்டைச் சேர்ந்தவர் என்று காட்டும்",
+        "hi": "यह दिखाता है कि आप तमिलनाडु के हैं"
+      },
       "needs": [],
-      "conditions": [ { "questionId": "lives_tn", "mustBe": true, "verified": false } ],
+      "conditions": [
+        {
+          "questionId": "lives_tn",
+          "mustBe": true,
+          "verified": false
+        }
+      ],
       "then": [],
-      "where": { "en": "e-Sevai centre or tnesevai.tn.gov.in", "ta": "இ-சேவை மையம் அல்லது tnesevai.tn.gov.in", "hi": "ई-सेवा केंद्र या tnesevai.tn.gov.in" },
+      "where": {
+        "en": "e-Sevai centre or tnesevai.tn.gov.in",
+        "ta": "இ-சேவை மையம் அல்லது tnesevai.tn.gov.in",
+        "hi": "ई-सेवा केंद्र या tnesevai.tn.gov.in"
+      },
       "fee": null,
       "time": null,
-      "formFields": ["applicant_name", "father_name", "dob", "mobile", "district", "pin"],
-      "source": { "url": "https://services.india.gov.in/service/detail/apply-for-nativity-certificate-in-tamil-nadu", "checked": "2026-12-16" },
+      "formFields": [
+        "applicant_name",
+        "father_name",
+        "dob",
+        "mobile",
+        "district",
+        "pin"
+      ],
+      "source": {
+        "url": "https://services.india.gov.in/service/detail/apply-for-nativity-certificate-in-tamil-nadu",
+        "checked": "2026-12-16"
+      },
       "sample": false
     },
     {
       "id": "no_graduate_cert",
       "topic": "education",
-      "name": { "en": "No Graduate certificate", "ta": "பட்டதாரி இல்லை சான்றிதழ்", "hi": "नो ग्रेजुएट प्रमाणपत्र" },
-      "aliases": ["first graduate", "graduate", "REV-104", "முதல் பட்டதாரி"],
-      "purpose": { "en": "Tuition fee concession for engineering", "ta": "பொறியியல் படிப்புக்குக் கல்விக் கட்டணச் சலுகை", "hi": "इंजीनियरिंग की ट्यूशन फीस में छूट" },
-      "needs": ["nativity_cert"],
+      "name": {
+        "en": "No Graduate certificate",
+        "ta": "பட்டதாரி இல்லை சான்றிதழ்",
+        "hi": "नो ग्रेजुएट प्रमाणपत्र"
+      },
+      "aliases": [
+        "first graduate",
+        "graduate",
+        "REV-104",
+        "முதல் பட்டதாரி"
+      ],
+      "purpose": {
+        "en": "Tuition fee concession for engineering",
+        "ta": "பொறியியல் படிப்புக்குக் கல்விக் கட்டணச் சலுகை",
+        "hi": "इंजीनियरिंग की ट्यूशन फीस में छूट"
+      },
+      "needs": [
+        "nativity_cert"
+      ],
       "needsVerified": false,
       "conditions": [
-        { "questionId": "family_graduate", "mustBe": false, "verified": true },
-        { "questionId": "sibling_used", "mustBe": false, "verified": false }
+        {
+          "questionId": "family_graduate",
+          "mustBe": false,
+          "verified": true
+        },
+        {
+          "questionId": "sibling_used",
+          "mustBe": false,
+          "verified": false
+        }
       ],
       "then": [
-        { "id": "submit_tnea", "name": { "en": "Submit at counselling", "ta": "கலந்தாய்வில் சமர்ப்பிக்கவும்", "hi": "काउंसलिंग में जमा करें" },
-          "where": { "en": "Single window counselling (TNEA)", "ta": "ஒற்றைச் சாளரக் கலந்தாய்வு (TNEA)", "hi": "सिंगल विंडो काउंसलिंग (TNEA)" } }
+        {
+          "id": "submit_tnea",
+          "name": {
+            "en": "Submit at counselling",
+            "ta": "கலந்தாய்வில் சமர்ப்பிக்கவும்",
+            "hi": "काउंसलिंग में जमा करें"
+          },
+          "where": {
+            "en": "Single window counselling (TNEA)",
+            "ta": "ஒற்றைச் சாளரக் கலந்தாய்வு (TNEA)",
+            "hi": "सिंगल विंडो काउंसलिंग (TNEA)"
+          }
+        }
       ],
-      "where": { "en": "Revenue office, through e-Sevai", "ta": "வருவாய்த் துறை, இ-சேவை மூலம்", "hi": "राजस्व कार्यालय, ई-सेवा से" },
+      "where": {
+        "en": "Revenue office, through e-Sevai",
+        "ta": "வருவாய்த் துறை, இ-சேவை மூலம்",
+        "hi": "राजस्व कार्यालय, ई-सेवा से"
+      },
       "fee": null,
       "time": null,
-      "formFields": ["applicant_name", "father_name", "dob", "mobile", "district", "pin"],
-      "source": { "url": "https://dte.tn.gov.in/schemes-engineering-students", "checked": "2026-12-16" },
+      "formFields": [
+        "applicant_name",
+        "father_name",
+        "dob",
+        "mobile",
+        "district",
+        "pin"
+      ],
+      "source": {
+        "url": "https://dte.tn.gov.in/schemes-engineering-students",
+        "checked": "2026-12-16"
+      },
       "sample": false
     },
     {
       "id": "income_cert",
       "topic": "income",
-      "name": { "en": "Income certificate", "ta": "வருமானச் சான்றிதழ்", "hi": "आय प्रमाणपत्र" },
-      "aliases": ["income"],
-      "purpose": { "en": "Sample paper", "ta": "மாதிரி", "hi": "नमूना" },
+      "name": {
+        "en": "Income certificate",
+        "ta": "வருமானச் சான்றிதழ்",
+        "hi": "आय प्रमाणपत्र"
+      },
+      "aliases": [
+        "income",
+        "REV-103"
+      ],
+      "purpose": {
+        "en": "Shows how much your family earns",
+        "ta": "உங்கள் குடும்ப வருமானத்தைக் காட்டும்",
+        "hi": "यह आपके परिवार की कमाई दिखाता है"
+      },
       "needs": [],
       "conditions": [],
       "then": [],
-      "where": null,
+      "where": {
+        "en": "e-Sevai centre or tnesevai.tn.gov.in",
+        "ta": "இ-சேவை மையம் அல்லது tnesevai.tn.gov.in",
+        "hi": "ई-सेवा केंद्र या tnesevai.tn.gov.in"
+      },
       "fee": null,
       "time": null,
-      "formFields": [],
-      "source": null,
-      "sample": true
+      "formFields": [
+        "applicant_name",
+        "father_name",
+        "dob",
+        "mobile",
+        "district",
+        "pin"
+      ],
+      "source": {
+        "url": "https://services.india.gov.in/service/detail/apply-for-income-certificate-in-tamil-nadu",
+        "checked": "2026-12-16"
+      },
+      "sample": false
+    },
+    {
+      "id": "community_cert",
+      "topic": "community",
+      "name": {
+        "en": "Community certificate",
+        "ta": "சாதிச் சான்றிதழ்",
+        "hi": "जाति प्रमाणपत्र"
+      },
+      "aliases": [
+        "community",
+        "caste",
+        "REV-101"
+      ],
+      "purpose": {
+        "en": "Shows which community you belong to",
+        "ta": "நீங்கள் எந்தச் சமூகம் என்று காட்டும்",
+        "hi": "यह दिखाता है कि आप किस समुदाय से हैं"
+      },
+      "needs": [],
+      "conditions": [],
+      "then": [],
+      "where": {
+        "en": "e-Sevai centre or tnesevai.tn.gov.in",
+        "ta": "இ-சேவை மையம் அல்லது tnesevai.tn.gov.in",
+        "hi": "ई-सेवा केंद्र या tnesevai.tn.gov.in"
+      },
+      "fee": null,
+      "time": null,
+      "formFields": [
+        "applicant_name",
+        "father_name",
+        "dob",
+        "mobile",
+        "district",
+        "pin"
+      ],
+      "source": {
+        "url": "https://services.india.gov.in/service/detail/application-form-for-community-certificate-in-tamil-nadu",
+        "checked": "2026-12-16"
+      },
+      "sample": false
+    },
+    {
+      "id": "residence_cert",
+      "topic": "residence",
+      "name": {
+        "en": "Residence certificate",
+        "ta": "வசிப்பிடச் சான்றிதழ்",
+        "hi": "निवास प्रमाणपत्र"
+      },
+      "aliases": [
+        "residence",
+        "residential",
+        "REV-116"
+      ],
+      "purpose": {
+        "en": "Shows where you live",
+        "ta": "நீங்கள் வசிக்கும் இடத்தைக் காட்டும்",
+        "hi": "यह दिखाता है कि आप कहाँ रहते हैं"
+      },
+      "needs": [],
+      "conditions": [],
+      "then": [],
+      "where": {
+        "en": "e-Sevai centre or tnesevai.tn.gov.in",
+        "ta": "இ-சேவை மையம் அல்லது tnesevai.tn.gov.in",
+        "hi": "ई-सेवा केंद्र या tnesevai.tn.gov.in"
+      },
+      "fee": null,
+      "time": null,
+      "formFields": [
+        "applicant_name",
+        "father_name",
+        "dob",
+        "mobile",
+        "district",
+        "pin"
+      ],
+      "source": {
+        "url": "https://services.india.gov.in/service/detail/application-form-for-residential-certificate-in-tamil-nadu-1",
+        "checked": "2026-12-16"
+      },
+      "sample": false
+    },
+    {
+      "id": "legal_heir_cert",
+      "topic": "family",
+      "name": {
+        "en": "Legal heir certificate",
+        "ta": "வாரிசுச் சான்றிதழ்",
+        "hi": "वारिस प्रमाणपत्र"
+      },
+      "aliases": [
+        "legal heir",
+        "heirship",
+        "varisu"
+      ],
+      "purpose": {
+        "en": "Shows who the family members of a person who has died are",
+        "ta": "இறந்தவரின் குடும்ப உறுப்பினர்கள் யார் என்று காட்டும்",
+        "hi": "यह दिखाता है कि जिनकी मृत्यु हुई, उनके परिवार में कौन हैं"
+      },
+      "needs": [],
+      "conditions": [],
+      "then": [],
+      "where": {
+        "en": "e-Sevai centre or tnesevai.tn.gov.in",
+        "ta": "இ-சேவை மையம் அல்லது tnesevai.tn.gov.in",
+        "hi": "ई-सेवा केंद्र या tnesevai.tn.gov.in"
+      },
+      "fee": null,
+      "time": null,
+      "formFields": [
+        "applicant_name",
+        "father_name",
+        "dob",
+        "mobile",
+        "district",
+        "pin"
+      ],
+      "source": {
+        "url": "https://services.india.gov.in/service/detail/apply-for-legal-heirship-certificate-in-tamil-nadu-1",
+        "checked": "2026-12-16"
+      },
+      "sample": false
     }
   ]
 }

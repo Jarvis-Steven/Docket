@@ -47,10 +47,10 @@ Open http://localhost:8000. Opening `index.html` by double click will NOT work.
 
 ## Status, 16 Dec 2026, 17:05
 Akash is finishing the project alone, so the owner table above no longer blocks edits. All roles are built and on `main`:
-- [x] Rules data, engine, tests (`data/rules.json`, `engine.js`, `tests.html`, 14 checks)
+- [x] Rules data, engine, tests (`data/rules.json`, `engine.js`, `tests.html`, 15 checks; 6 certificates)
 - [x] Storage and sync queue (`store.js`, `sync.js`), Google Sheet script (`apps-script/Code.gs`)
 - [x] Offline (`sw.js`, `manifest.json`), Tamil + Hindi + English, Listen
-- [x] All screens
+- [x] All screens, logo (`icon.svg`), install to home screen
 - [ ] Put online: GitHub Pages from branch `gh-pages` (needs switching on in the repo settings)
 - [ ] Deploy `Code.gs` and paste its URL into `SHEET_URL` in `sync.js`; until then ticks wait on the phone
 - [ ] Test on a real phone in airplane mode, film 3 users

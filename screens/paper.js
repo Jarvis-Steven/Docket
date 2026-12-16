@@ -1,6 +1,6 @@
 // One paper: what it is for, the steps in order, where / fee / time, source.
 // Member B: connect not-eligible reasons here.
-import { tr, pick, getJourney, getEligibility, statusChip, header, speak, esc, icon, ICONS } from "../app.js";
+import { tr, pick, getJourney, getEligibility, statusChip, linkRow, header, speak, esc, icon, ICONS } from "../app.js";
 
 // One numbered step with its place and status word.
 function stepRow(step, index) {
@@ -23,7 +23,7 @@ function fact(label, value) {
 
 // The big answer at the top: can I apply for this? Always a word, never only a colour.
 function answerTile(result) {
-  if (!result) return "";
+  if (!result || (result.status === "ready" && !result.hasRules)) return "";
   const look = {
     ready: ["ok", ICONS.check, tr("paper.canApply", "You can apply for this")],
     needs: ["wait", ICONS.path, tr("paper.needsFirst", "Get the earlier paper first")],
@@ -50,6 +50,16 @@ function sourceNote(paper) {
   return `<div class="info">${icon(ICONS.info)}<span>${tr("paper.notChecked", "These are sample steps and are not checked yet. Ask at your e-Sevai centre.")}</span></div>`;
 }
 
+// Two things people really do next: send the steps to family, and find the centre.
+function helpRows(journey) {
+  const steps = journey.steps.map((s, i) => `${i + 1}. ${s.name} (${s.where})`).join("\n");
+  const message = encodeURIComponent(`${journey.name}\n${steps}`);
+  return `<div class="list">
+    ${linkRow(`https://wa.me/?text=${message}" target="_blank" rel="noopener`, ICONS.copy, tr("paper.share", "Send these steps on WhatsApp"), tr("paper.shareWhat", "To your family or a friend"))}
+    ${linkRow('https://www.google.com/maps/search/e-Sevai+centre+near+me" target="_blank" rel="noopener', ICONS.search, tr("paper.nearby", "Find an e-Sevai centre near me"), tr("paper.nearbyWhat", "Opens Google Maps"))}
+  </div>`;
+}
+
 // Draws the paper page.
 export async function render(container, params) {
   const journey = await getJourney(params.paperId);
@@ -72,6 +82,7 @@ export async function render(container, params) {
           ${fact(tr("paper.time", "How long it takes"), journey.paper?.time)}
         </div>
       </div>
+      ${helpRows(journey)}
       ${sourceNote(journey.paper)}
       <div class="stack">
         <a class="btn-main" href="#/copy">${tr("paper.copy", "Fill the form")}</a>

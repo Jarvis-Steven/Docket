@@ -237,3 +237,23 @@ a.item:active, button.item:active { background: var(--primary-tint); }
 #app { overflow-wrap: anywhere; }
 #app .grow, #app .item-text, #app .step > * { min-width: 0; }
 #app .blocks { overflow: hidden; }
+
+/* Logo next to the name on the first screen */
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { display: block; }
+
+/* A live tile: a big number instead of an icon */
+.tile-count { font-size: 44px; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* Tiles tilt back when pressed, like Windows Phone */
+.block:active { transform: perspective(600px) rotateX(7deg) scale(.97); }
+
+/* Small topic tiles, three across */
+.blocks.small { grid-template-columns: repeat(auto-fit, minmax(max(98px, calc(33.33% - 3px)), 1fr)); }
+.blocks.small .block { min-height: 112px; padding: 8px; gap: 8px; }
+.blocks.small .block-text b { font-size: 16px; }
+.block.soon, .block.soon:nth-child(n) { background: #52706C; }
+
+/* The add-to-home-screen tile */
+.block.install { background: var(--ink); width: 100%; }
+.block.install img { flex: none; display: block; }

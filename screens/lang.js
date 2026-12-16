@@ -19,7 +19,7 @@ function languageRow(lang) {
 // Draws the screen and makes each row save the language and go to sign-up.
 export function render(container) {
   container.innerHTML = `<div class="screen">
-    ${header({ title: "Docket", sub: "Which paper to get first, in what order, and where" })}
+    ${header({ title: '<span class="brand"><img src="icon.svg" alt="" width="56" height="56">Docket</span>', sub: "Which paper to get first, in what order, and where" })}
     <div class="body">
       <div class="ask">${mascot(64)}
         <div class="bubble">
