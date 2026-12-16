@@ -8,7 +8,7 @@ Docket is a mobile web app (PWA) for people in Tamil Nadu, many of whom find rea
 Judged on: first useful screen under 3s on a cheap Android phone, Tamil + Hindi + English (content too), core task works offline and syncs later, tested with 3 real users on film.
 
 ## Design
-https://claude.ai/artifact/1ocvaJPMJcn6vzvqwsc6zE is where the screens and flow came from. **The look is now a calm productivity style and `styles.css` wins over the canvas:** teal header with a rounded sheet over it, filled blocks with no outlines (`.blocks` + `.block`, `.card.green`, `.display` for big text), one saffron button per screen, a flat bottom tab bar. No thick button edges, ripples, bouncing or looping animation. System fonts, body text at least 16px.
+https://claude.ai/artifact/1ocvaJPMJcn6vzvqwsc6zE is where the screens and flow came from. **The look is now Windows Phone style and `styles.css` wins over the canvas:** white page, big light headings, flat square teal tiles (`.blocks` + `.block`), sharp corners everywhere, one saffron button per screen, a bottom tab bar where the current tab is a solid teal tile. No rounded corners, shadows, ripples, bouncing or looping animation. System fonts, body text at least 16px.
 
 Build screens from the shared parts: `header()`, `linkRow()`, `statusChip()` in `app.js` and `.card`, `.list` + `.item`, `.steps`, `.choices`, `.info`, `.btn-main` / `.btn-plain` / `.btn-text` in `styles.css`. Get steps and progress from `getJourney(paperId)` so every screen shows the same numbers.
 
