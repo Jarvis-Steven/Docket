@@ -95,7 +95,7 @@ export const ICONS = {
 
 // The smiling paper character from the design.
 export function mascot(width) {
-  return `<svg width="${width}" height="${Math.round(width * 1.1)}" viewBox="0 0 100 110" aria-hidden="true" style="flex:none"><path d="M20 8h44l18 18v70a8 8 0 01-8 8H20a8 8 0 01-8-8V16a8 8 0 018-8z" fill="#fff" stroke="#1F2A37" stroke-width="4" stroke-linejoin="round"/><path d="M64 8v12a6 6 0 006 6h12" fill="#FFF1D6" stroke="#1F2A37" stroke-width="4" stroke-linejoin="round"/><ellipse cx="37" cy="48" rx="7" ry="9" fill="#1F2A37"/><ellipse cx="61" cy="48" rx="7" ry="9" fill="#1F2A37"/><circle cx="39.5" cy="44.5" r="2.6" fill="#fff"/><circle cx="63.5" cy="44.5" r="2.6" fill="#fff"/><circle cx="26" cy="62" r="5.5" fill="#FFB020"/><circle cx="72" cy="62" r="5.5" fill="#FFB020"/><path d="M41 63q8 8 16 0" fill="none" stroke="#1F2A37" stroke-width="4" stroke-linecap="round"/><path d="M26 82h30M26 91h20" stroke="#C9D6D3" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="88" r="10" fill="#0B6E63"/><path d="M65.5 88l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<svg class="mascot" width="${width}" height="${Math.round(width * 1.1)}" viewBox="0 0 100 110" aria-hidden="true" style="flex:none"><path d="M20 8h44l18 18v70a8 8 0 01-8 8H20a8 8 0 01-8-8V16a8 8 0 018-8z" fill="#fff" stroke="#1F2A37" stroke-width="4" stroke-linejoin="round"/><path d="M64 8v12a6 6 0 006 6h12" fill="#FFF1D6" stroke="#1F2A37" stroke-width="4" stroke-linejoin="round"/><g class="eye"><ellipse cx="37" cy="48" rx="7" ry="9" fill="#1F2A37"/><circle cx="39.5" cy="44.5" r="2.6" fill="#fff"/></g><g class="eye"><ellipse cx="61" cy="48" rx="7" ry="9" fill="#1F2A37"/><circle cx="63.5" cy="44.5" r="2.6" fill="#fff"/></g><circle cx="26" cy="62" r="5.5" fill="#FFB020"/><circle cx="72" cy="62" r="5.5" fill="#FFB020"/><path d="M41 63q8 8 16 0" fill="none" stroke="#1F2A37" stroke-width="4" stroke-linecap="round"/><path d="M26 82h30M26 91h20" stroke="#C9D6D3" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="88" r="10" fill="#0B6E63"/><path d="M65.5 88l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
 // Each route: the URL pattern, the file in screens/, and whether the bottom nav shows.
@@ -112,18 +112,66 @@ const routes = [
   { path: /^#\/me$/, file: "me", nav: true },
 ];
 
-// Shows or hides the bottom nav and highlights the current tab.
+// Returns the sliding pill behind the nav tabs, creating it the first time.
+function getNavPill(nav) {
+  let pill = nav.querySelector(".nav-pill");
+  if (!pill) {
+    pill = document.createElement("span");
+    pill.className = "nav-pill";
+    nav.prepend(pill);
+  }
+  return pill;
+}
+
+// Shows or hides the bottom nav, highlights the current tab and slides the pill to it.
 function updateNav(show) {
   const nav = document.querySelector(".bottom-nav");
   nav.hidden = !show;
   document.body.classList.toggle("has-nav", show);
-  nav.querySelectorAll("a").forEach((link) => {
-    link.classList.toggle("active", location.hash.startsWith(link.getAttribute("href")));
+  const pill = getNavPill(nav);
+  const links = [...nav.querySelectorAll("a")];
+  // A topic page belongs to the Home tab.
+  const here = location.hash.startsWith("#/topic") ? "#/home" : location.hash;
+  const current = links.findIndex((link) => here.startsWith(link.getAttribute("href")));
+  pill.hidden = current < 0;
+  nav.style.setProperty("--tab", Math.max(current, 0));
+  links.forEach((link, index) => {
+    link.classList.toggle("active", index === current);
     const label = link.querySelector("[data-i18n]");
     label.dataset.en ??= label.textContent;
     label.textContent = tr(label.dataset.i18n, label.dataset.en);
   });
 }
+
+const visited = [];
+
+// Plays the slide-in animation: from the left if we went back, else from the right.
+function animateScreen(container) {
+  const hash = location.hash;
+  if (visited.at(-1) === hash) return; // same screen redrawn, no animation
+  const goingBack = visited.at(-2) === hash;
+  if (goingBack) visited.pop(); else visited.push(hash);
+  container.classList.remove("enter-forward", "enter-back");
+  void container.offsetWidth; // lets the browser restart the animation
+  container.classList.add(goingBack ? "enter-back" : "enter-forward");
+}
+
+// Draws a ripple where the finger landed and gives a tiny buzz.
+function tapEffect(event) {
+  const target = event.target.closest(".btn-main, .btn-plain, .tile, a.card, button.card");
+  if (!target) return;
+  navigator.vibrate?.(8);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = target.getBoundingClientRect();
+  const ripple = document.createElement("span");
+  ripple.className = "ripple";
+  ripple.style.left = `${event.clientX - box.left}px`;
+  ripple.style.top = `${event.clientY - box.top}px`;
+  target.append(ripple);
+  setTimeout(() => ripple.remove(), 600);
+}
+
+document.addEventListener("pointerdown", tapEffect);
 
 // Finds the route for the current URL and draws that screen.
 async function showScreen() {
@@ -141,6 +189,7 @@ async function showScreen() {
     console.warn(route.file, error);
     container.innerHTML = `<div class="body"><h1>${esc(location.hash)}</h1><p>This screen is not built yet.</p></div>`;
   }
+  animateScreen(container);
   window.scrollTo(0, 0);
 }
 

@@ -42,8 +42,12 @@ function formScreen(container, number, back, question, body) {
 function onContinue(container, nextHash, check) {
   container.querySelector("#next").addEventListener("click", () => {
     const error = check();
-    container.querySelector(".error").textContent = error;
-    if (!error) location.hash = nextHash;
+    const message = container.querySelector(".error");
+    message.textContent = error;
+    message.classList.remove("shake");
+    void message.offsetWidth; // lets the shake play again on a second wrong tap
+    if (error) message.classList.add("shake");
+    else location.hash = nextHash;
   });
 }
 
@@ -212,8 +216,11 @@ async function askStep(container, index) {
   container.querySelector(".listen").addEventListener("click", () => speak(text));
   container.querySelectorAll(".answer").forEach((button) => {
     button.addEventListener("click", () => {
+      if (container.querySelector(".answer.picked")) return; // ignore a double tap
       store.saveAnswer(question.id, button.dataset.value === "yes");
-      location.hash = index < 2 ? `#/signup/ask/${index + 1}` : "#/signup/ready";
+      button.classList.add("picked");
+      const next = index < 2 ? `#/signup/ask/${index + 1}` : "#/signup/ready";
+      setTimeout(() => { location.hash = next; }, 380); // time to see the choice light up
     });
   });
 }

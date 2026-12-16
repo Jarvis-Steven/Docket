@@ -16,9 +16,11 @@ const topics = [
 
 // One topic tile. Only Education is real for now.
 function tile(topic) {
-  return `<button class="tile" data-topic="${topic.id}">
-    <span class="square">${icon(topic.icon, 26, topic.id === "more" ? 4 : 2.2)}</span>
+  const featured = topic.id === "education";
+  return `<button class="tile${featured ? " featured" : ""}" data-topic="${topic.id}">
+    <span class="square">${icon(topic.icon, featured ? 32 : 26, topic.id === "more" ? 4 : 2.2)}</span>
     ${tr(`topic.${topic.id}`, topic.name)}
+    ${featured ? `<span class="tile-go">${icon(ICONS.arrow, 26, 3)}</span>` : ""}
   </button>`;
 }
 

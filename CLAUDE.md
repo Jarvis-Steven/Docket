@@ -10,6 +10,8 @@ Judged on: first useful screen under 3s on a cheap Android phone, Tamil + Hindi 
 ## Design
 https://claude.ai/artifact/1ocvaJPMJcn6vzvqwsc6zE is the source of truth for how every screen looks. Differences we keep on purpose: system fonts instead of the Google fonts in the design, and body text at least 16px.
 
+On top of the canvas we use an app-style layer, all in `styles.css` and `app.js`: pill buttons, a floating dock nav, slide-in screen transitions, tap ripples and an animated mascot. New screens get it for free by using the shared classes (`.btn-main`, `.btn-plain`, `.card`, `.top-block`, `.body`, `.sheet`, `mascot()`). Animate only `transform` and `opacity`.
+
 ## Rules for every AI and every member
 1. Plain HTML, CSS, JavaScript ES modules. No React, npm, build step, frameworks, CSS or icon libraries, web fonts.
 2. Edit only the files your role owns. Need a change in someone else's file? Message them.
